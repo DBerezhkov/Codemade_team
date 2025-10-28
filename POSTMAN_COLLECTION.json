@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Balance Management API",
+    "description": "API для управления балансом пользователей. Laravel 10 + PostgreSQL + Docker.\n\nИспользование:\n1. Запустите docker-compose up -d\n2. Выполните миграции: docker-compose exec app php artisan migrate --seed\n3. Начните тестирование\n\nТестовые пользователи: 1, 2, 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Deposit - Пополнение баланса",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"amount\": 10000.00,\n  \"comment\": \"Зарплата за октябрь\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/deposit",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "deposit"]
+        },
+        "description": "Пополнение баланса пользователя.\n\nПараметры:\n- user_id: ID пользователя (1, 2 или 3)\n- amount: Сумма пополнения (положительное число)\n- comment: Комментарий к операции\n\nОтвет 200: Успешное пополнение\nОтвет 422: Ошибка валидации\nОтвет 404: Пользователь не найден"
+      }
+    },
+    {
+      "name": "2. Withdraw - Списание средств",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"amount\": 3000.00,\n  \"comment\": \"Покупка техники\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/withdraw",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "withdraw"]
+        },
+        "description": "Списание средств с баланса пользователя.\n\nПараметры:\n- user_id: ID пользователя\n- amount: Сумма списания (не больше текущего баланса)\n- comment: Комментарий к операции\n\nОтвет 200: Успешное списание\nОтвет 409: Недостаточно средств\nОтвет 422: Ошибка валидации\nОтвет 404: Пользователь не найден"
+      }
+    },
+    {
+      "name": "3. Transfer - Перевод между пользователями",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from_user_id\": 1,\n  \"to_user_id\": 2,\n  \"amount\": 2000.00,\n  \"comment\": \"Возврат долга\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "transfer"]
+        },
+        "description": "Перевод средств между пользователями.\n\nПараметры:\n- from_user_id: ID отправителя\n- to_user_id: ID получателя (не может быть равен from_user_id)\n- amount: Сумма перевода\n- comment: Комментарий к операции\n\nОтвет 200: Успешный перевод\nОтвет 409: Недостаточно средств у отправителя\nОтвет 422: Ошибка валидации (например, перевод самому себе)\nОтвет 404: Один из пользователей не найден"
+      }
+    },
+    {
+      "name": "4. Get Balance - Получение баланса",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/balance/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "balance", "1"]
+        },
+        "description": "Получение текущего баланса пользователя.\n\nПараметр в URL:\n- user_id: ID пользователя (1, 2 или 3)\n\nОтвет 200: Баланс пользователя\nОтвет 404: Пользователь не найден\n\nПримеры:\n- /api/balance/1\n- /api/balance/2\n- /api/balance/3"
+      }
+    },
+    {
+      "name": "5. Health Check - Проверка работоспособности",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": [""]
+        },
+        "description": "Проверка работоспособности приложения.\n\nОжидается редирект (302) на /demo.html"
+      }
+    },
+    {
+      "name": "6. Demo Page - Веб-интерфейс",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/demo.html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["demo.html"]
+        },
+        "description": "Загрузка веб-интерфейса для работы с API.\n\nВеб-интерфейс содержит формы для:\n- Пополнения баланса\n- Списания средств\n- Перевода между пользователями\n- Проверки баланса"
+      }
+    }
+  ]
+}
+
